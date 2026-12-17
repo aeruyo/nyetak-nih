@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nyetak Nih - Percetakan Online</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <div class="brand-logo">CK</div>
+        <div>
+          <h1>Nyetak Nih</h1>
+          <p>Mau nyetak? disini aja!</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#katalog">Katalog</a>
+        <a href="#ulasan">Ulasan</a>
+        <button id="openCartBtn" class="btn-cart">
+          Keranjang (<span id="cartCount">0</span>)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Siap Kirim Seluruh Indonesia</span>
+          <h2>Cetak Kebutuhan Bisnis &amp; Acara Lebih Mudah</h2>
+          <p>Pilih produk, atur spesifikasi &amp; jumlah, gunakan kode promo <strong>CETAKHEMAT</strong> untuk diskon 15%, lalu bayar dengan simulasi payment gateway lengkap (QRIS, E-Wallet, Virtual Account, &amp; Kartu Debit/Kredit).</p>
+          <div class="hero-actions">
+            <a href="#katalog" class="btn-primary">Mulai Pesan</a>
+            <a href="#ulasan" class="btn-secondary">Lihat Ulasan</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Estimasi Cepat</h3>
+          <ul>
+            <li>✅ Kualitas cetak tajam &amp; warna akurat</li>
+            <li>✅ Multi-metode pembayaran (Cuma Demo)</li>
+            <li>✅ E-Invoice instan siap cetak/PDF</li>
+            <li>✅ Sistem ulasan pelanggan otomatis</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="katalog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Katalog Produk Cetak</h2>
+          <p>Klik produk untuk mengatur jumlah dan memasukkannya ke keranjang terus checkout di keranjang ya.</p>
+        </div>
+        <div id="productGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <section id="ulasan" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Ulasan Pelanggan Terbaru</h2>
+          <p>Feedback anda adalah semangat kami.</p>
+        </div>
+        <div id="reviewsList" class="reviews-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Nyetak Nih - Percetakan Online (Oleh Ahmad Faiz Arkan)</p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer / Modal -->
+  <div id="cartModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="cartModal"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3>Keranjang Pesanan</h3>
+        <button class="icon-btn" data-close="cartModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="cartItems"></div>
+        <div class="promo-box">
+          <input type="text" id="promoInput" placeholder="Kode promo (coba: CETAKHEMAT)" />
+          <button id="applyPromoBtn" class="btn-secondary">Terapkan</button>
+        </div>
+        <p id="promoMsg" class="promo-msg"></p>
+        <div class="summary-box">
+          <div class="summary-row"><span>Subtotal</span><strong id="subtotalText">Rp0</strong></div>
+          <div class="summary-row"><span>Diskon Promo</span><strong id="discountText">-Rp0</strong></div>
+          <div class="summary-row"><span>Biaya Layanan</span><strong id="feeText">Rp2.500</strong></div>
+          <div class="summary-row total"><span>Total Bayar</span><strong id="totalText">Rp0</strong></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="goToPaymentBtn" class="btn-primary full-width">Lanjut ke Pembayaran</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Gateway Modal -->
+  <div id="paymentModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="paymentModal"></div>
+    <div class="modal-panel modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3>CetakKita Pay</h3>
+          <small id="payOrderId" class="muted">INV-DEMO</small>
+        </div>
+        <button class="icon-btn" data-close="paymentModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="pay-banner">
+          <span>Total yang harus dibayar</span>
+          <strong id="payTotalAmount">Rp0</strong>
+        </div>
+
+        <div class="pay-tabs">
+          <button class="pay-tab active" data-method="qris">QRIS</button>
+          <button class="pay-tab" data-method="ewallet">E-Wallet</button>
+          <button class="pay-tab" data-method="va">Virtual Account</button>
+          <button class="pay-tab" data-method="card">Debit / Kredit</button>
+        </div>
+
+        <div id="paymentDetail" class="pay-detail"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E-Invoice & Feedback Modal -->
+  <div id="invoiceModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="invoiceModal"></div>
+    <div class="modal-panel modal-lg">
+      <div class="modal-header">
+        <h3>Pembayaran Berhasil &amp; E-Invoice</h3>
+        <button class="icon-btn" data-close="invoiceModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="invoiceContent" class="invoice-box"></div>
+        <div class="invoice-actions no-print">
+          <button onclick="window.print()" class="btn-secondary">Cetak / Simpan PDF</button>
+        </div>
+
+        <hr class="divider no-print" />
+        <div class="feedback-form no-print">
+          <h4>Beri Ulasan Pengalaman Anda</h4>
+          <form id="feedbackForm">
+            <div class="form-row">
+              <input type="text" id="fbName" placeholder="Nama Anda" required />
+              <select id="fbRating" required>
+                <option value="5">⭐⭐⭐⭐⭐ (5 - Sangat Puas)</option>
+                <option value="4">⭐⭐⭐⭐ (4 - Puas)</option>
+                <option value="3">⭐⭐⭐ (3 - Cukup)</option>
+                <option value="2">⭐⭐ (2 - Kurang)</option>
+                <option value="1">⭐ (1 - Kecewa)</option>
+              </select>
+            </div>
+            <textarea id="fbComment" rows="3" placeholder="Tulis komentar atau saran Anda..." required></textarea>
+            <button type="submit" class="btn-primary">Kirim Ulasan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
